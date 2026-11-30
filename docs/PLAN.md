@@ -185,6 +185,24 @@ Accepted when:
 - A search for a word in any page returns that page with its path in the tree.
 - The admin of a linked model opens its documentation page.
 
+### Delivery · Requirements pages in EARS (future)
+
+Recommended, not scheduled. Start it after [0016](../aad_docs/docs/07-decisions/0016-requirements-in-ears.md) is accepted and the registry of [0013](../aad_docs/docs/07-decisions/0013-visual-components.md) and `docs_check` exist.
+
+| Step | Side | Deliverable |
+|---|---|---|
+| E1 · Parser and tag | Backend | `aad_docs/ears.py` with the patterns, the `Requirement` entry in `MDX_TAGS`, its template and `ears-patterns.csv` generated from the parser |
+| E2 · Checks | Backend | D070 to D073 in `checks.py`, regenerated `checks.csv`, a test for each |
+| E3 · Pages and standard | Frontend and content | `02-requirements/` in the app node with its Spanish variant, a guide `write-requirements`, and a row and a section in `HOW-DOCS-WORK.md` |
+| E4 · Traceability | Backend and frontend | `implements` resolved to models and routes (D075), a generated `requirements.csv` shown with `<Table>`, and `proposed` requirements in the pending-decisions canvas |
+
+Accepted when:
+
+- A `Requirement` renders as a card with one pattern label for each criterion and loads no script.
+- A criterion without `SHALL`, a duplicated `id` and a translated page with different `id` values are reported, each on a fixture built to break it.
+- `docs_check` passes on the requirements pages of this repository.
+- Only the owner moves a requirement from `proposed` to `accepted`.
+
 ## Risks
 
 | Risk | Effect | Response |
