@@ -1,0 +1,12 @@
+{% load i18n %}
+<ol class="breadcrumbs">
+  <li><a href="{{ dsadmin.index_url }}">{% translate "Home" %}</a></li>
+  <li><a href="{% url 'aad_docs:index' %}">{% translate "Documentation" %}</a></li>
+  {% if app_node %}
+  <li><a href="{% url 'aad_docs:node' app_slug=app_node.slug %}">{% if active_language == 'es' and app_node.title_es %}{{ app_node.title_es }}{% else %}{{ app_node.title }}{% endif %}</a></li>
+  {% endif %}
+  {% if node and app_node and node.slug != app_node.slug %}
+  <li><a href="{% url 'aad_docs:page' app_slug=app_node.slug path=node_path|default:node.slug %}">{% if active_language == 'es' and node.title_es %}{{ node.title_es }}{% else %}{{ node.title }}{% endif %}</a></li>
+  {% endif %}
+  {% if page %}<li aria-current="page">{{ page.title }}</li>{% elif model %}<li aria-current="page">{{ model.verbose_name }}</li>{% endif %}
+</ol>

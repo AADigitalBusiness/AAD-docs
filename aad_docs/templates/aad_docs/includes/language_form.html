@@ -1,0 +1,10 @@
+            <form class="plt-docs__lang" action="{% url 'set_language' %}" method="post">
+                {% csrf_token %}
+                <input name="next" type="hidden" value="{{ request.get_full_path }}">
+                <label for="aad-docs-lang-select" class="plt-sr-only">Language</label>
+                <select id="aad-docs-lang-select" class="d-select" name="language" onchange="this.form.submit()">
+                    {% for lang_code in configured_languages %}
+                    <option value="{{ lang_code }}" {% if active_language == lang_code %}selected{% endif %}>{{ lang_code|upper }}</option>
+                    {% endfor %}
+                </select>
+            </form>
