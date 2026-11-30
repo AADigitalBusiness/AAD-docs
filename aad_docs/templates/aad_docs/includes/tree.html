@@ -1,0 +1,25 @@
+            <ul class="plt-nav-tree d-menu plt-docs-nav-tree__menu">
+                {% for top_node in tree %}
+                <li class="plt-nav-tree__item {% if app_node and top_node.slug == app_node.slug %}is-active{% endif %}">
+                    <a href="{% url 'aad_docs:node' app_slug=top_node.slug %}">
+                        {% if active_language == 'es' and top_node.title_es %}{{ top_node.title_es }}{% else %}{{ top_node.title }}{% endif %}
+                    </a>
+                    {% if top_node.page_items or top_node.children %}
+                    <ul class="plt-nav-tree__sub">
+                        {% for pg in top_node.page_items %}
+                        <li>
+                            <a href="{% url 'aad_docs:page' app_slug=top_node.slug path=pg.slug %}">{{ pg.title }}</a>
+                        </li>
+                        {% endfor %}
+                        {% for child in top_node.children %}
+                        <li>
+                            <a href="{% url 'aad_docs:page' app_slug=top_node.slug path=child.slug %}">
+                                {% if active_language == 'es' and child.title_es %}{{ child.title_es }}{% else %}{{ child.title }}{% endif %}
+                            </a>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                    {% endif %}
+                </li>
+                {% endfor %}
+            </ul>

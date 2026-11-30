@@ -1,6 +1,6 @@
 {% extends "aad_docs/base.html" %}
 
-{% block content %}
+{% block docs_content %}
 <article class="plt-doc-simulator d-card theme-elevated">
     <h1>{{ page.title }}</h1>
     {% include "aad_docs/components/flow.html" with flow=page.content src=page.slug %}
