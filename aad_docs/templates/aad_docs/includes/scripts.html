@@ -1,0 +1,13 @@
+{% load static %}
+    <script src="{% static 'aad_docs/outline.js' %}" defer></script>
+
+    {% for script_path in scripts %}
+    <script src="{% static script_path %}"></script>
+    {% endfor %}
+    {% if 'aad_docs/vendor/mermaid.min.js' in scripts %}
+    <script>
+        if (window.mermaid) {
+            window.mermaid.initialize({ startOnLoad: true, securityLevel: 'strict' });
+        }
+    </script>
+    {% endif %}

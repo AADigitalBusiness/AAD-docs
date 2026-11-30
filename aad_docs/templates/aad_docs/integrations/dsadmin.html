@@ -1,0 +1,41 @@
+{% extends "dsadmin/site/base.html" %}
+{% load i18n static %}
+{% comment %}
+Docs inside the django-dsadmin site shell: same sidebar, navbar, theme and
+colour mode as every other page of the host. To enable it, make the host's
+templates/aad_docs/base.html contain only:
+
+    {% extends "aad_docs/integrations/dsadmin.html" %}
+
+AAD-docs page templates fill "docs_content". The stylesheet follows the
+dsadmin theme, so AAD_DOCS["PLT_CSS"] does not apply here.
+{% endcomment %}
+
+{% block title %}{% if page %}{{ page.title }}{% elif model %}{{ model.verbose_name }}{% elif node %}{{ node.title }}{% else %}{% translate "Documentation" %}{% endif %} · {{ dsadmin.header }}{% endblock %}
+
+{% block extrastyle %}
+<link rel="stylesheet" href="{% static 'aad_docs/docs.css' %}?v=0.1.2">
+<link rel="stylesheet" href="{% static 'aad_docs/dsadmin.css' %}?v=1">
+{% endblock %}
+
+{% block breadcrumbs %}{% include "aad_docs/includes/trail.html" %}{% endblock %}
+
+{% block content_title %}<p class="ds-title text-2xl md:text-3xl">{% translate "Documentation" %}</p>{% endblock %}
+
+{% block object-tools %}{% include "aad_docs/includes/language_form.html" %}{% endblock %}
+
+{% block content %}
+<div class="plt-docs-shell">
+  <div class="plt-docs__layout">
+    <nav class="plt-docs__nav d-card theme-bordered bg-base-100" aria-label="{% translate 'Documentation navigation' %}">
+      {% include "aad_docs/includes/tree.html" %}
+    </nav>
+    <div class="plt-docs__main">{% block docs_content %}{% endblock %}</div>
+    <aside class="plt-docs__outline d-card theme-bordered bg-base-100" aria-label="{% translate 'On this page' %}">
+      {% include "aad_docs/includes/outline.html" %}
+    </aside>
+  </div>
+</div>
+{% endblock %}
+
+{% block extrabody %}{% include "aad_docs/includes/scripts.html" %}{% endblock %}
