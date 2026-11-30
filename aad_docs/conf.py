@@ -17,6 +17,7 @@ DEFAULTS: dict[str, Any] = {
     "EXCLUDE_APPS": [],
     "CODEMAP_CLASS_DIRS": ["services"],
     "CACHE_TREE": "not DEBUG",
+    "PLT_CSS": None,
 }
 
 SETTINGS_SPEC: tuple[dict[str, str], ...] = (
@@ -56,6 +57,12 @@ SETTINGS_SPEC: tuple[dict[str, str], ...] = (
         "default": "not DEBUG",
         "meaning": "Build the node tree once per process. When false it is rebuilt on every request.",
     },
+    {
+        "key": "PLT_CSS",
+        "type": "static path or URL",
+        "default": "active dsadmin theme, else the vendored docs-light build",
+        "meaning": "Stylesheet loaded as the PLT design system on docs pages. By default the active django-dsadmin theme is used when dsadmin is installed (single canonical packaged source of PLT resources); otherwise the vendored aad_docs/vendor/plt-design-system.css. Set explicitly to force a custom build.",
+    },
 )
 
 
@@ -68,6 +75,7 @@ def get_settings() -> dict[str, Any]:
         "EXCLUDE_APPS": list(DEFAULTS["EXCLUDE_APPS"]),
         "CODEMAP_CLASS_DIRS": list(DEFAULTS["CODEMAP_CLASS_DIRS"]),
         "CACHE_TREE": False,
+        "PLT_CSS": None,
     }
     try:
         from django.conf import settings as django_settings

@@ -5,3 +5,4 @@ LANGUAGES,list of str,"en, es",Languages a page can exist in. The first one is t
 EXCLUDE_APPS,list of str,empty,App labels whose docs/ folder is ignored.
 CODEMAP_CLASS_DIRS,list of str,services,Folders inside an app whose classes docs_codemap lists in addition to models and views.
 CACHE_TREE,bool,not DEBUG,Build the node tree once per process. When false it is rebuilt on every request.
+PLT_CSS,static path or URL,active dsadmin theme or vendored docs-light build,"Stylesheet loaded as the PLT design system on docs pages. When django-dsadmin is installed the active dsadmin theme is used (canonical packaged PLT resources); otherwise the vendored aad_docs/vendor/plt-design-system.css. Set explicitly to force a custom build."
