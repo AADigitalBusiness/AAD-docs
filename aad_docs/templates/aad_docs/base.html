@@ -1,10 +1,10 @@
-{% load static i18n %}<!DOCTYPE html>
-<html lang="{{ active_language|default:'en' }}" data-theme="brand">
+{% load static i18n aad_docs_plt %}<!DOCTYPE html>
+<html lang="{{ active_language|default:'en' }}" data-theme="{% plt_theme_name %}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block title %}{% if page %}{{ page.title }}{% elif node %}{{ node.title }}{% else %}Documentation{% endif %}{% endblock %} · AAD-docs</title>
-    <link rel="stylesheet" href="{% static 'aad_docs/vendor/plt-design-system.css' %}">
+    <link rel="stylesheet" href="{% plt_css %}">
     <link rel="stylesheet" href="{% static 'aad_docs/docs.css' %}?v=0.1.2">
     {% block extrahead %}{% endblock %}
 </head>

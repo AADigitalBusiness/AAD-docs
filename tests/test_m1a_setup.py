@@ -78,6 +78,7 @@ def test_get_settings_merges_over_defaults() -> None:
         "EXCLUDE_APPS",
         "CODEMAP_CLASS_DIRS",
         "CACHE_TREE",
+        "PLT_CSS",
     }
     with override_settings(AAD_DOCS={"ACCESS": "public", "EXCLUDE_APPS": ["admin"]}):
         cfg = get_settings()
